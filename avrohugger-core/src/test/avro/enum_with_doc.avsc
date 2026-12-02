@@ -1,0 +1,7 @@
+{
+  "type": "enum",
+  "name": "Direction",
+  "namespace": "example.scala3enum",
+  "doc": "The direction of travel.",
+  "symbols": ["NORTH", "SOUTH"]
+}
