@@ -45,7 +45,7 @@ object IdlImportParser {
     val schemaMatches = avscPattern.findAllIn(contents).matchData.toList
     val importMatches = idlMatches ::: protocolMatches ::: schemaMatches
 
-    val (localImports, nonLocalMatches): (List[File], List[Match]) =
+    val (localImports: List[File], nonLocalMatches: List[Match]) =
       importMatches.foldLeft((List.empty[File], List.empty[Match])) {
         case ((ai, am), m) =>
           val f = new File(path + m.group(1))
