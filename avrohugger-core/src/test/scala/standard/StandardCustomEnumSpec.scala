@@ -19,6 +19,8 @@ class StandardCustomEnumSpec extends Specification {
     correctly generate strings with scala 3 enums when asked for $e7
     correctly generate files with Scala 3 enums when asked for $e8
     correctly generate strings with scala 3 enums next to records in a protocol $e9
+    correctly generate ScalaDoc for scala 3 enums in a protocol $e10
+    correctly generate ScalaDoc for a standalone scala 3 enum $e11
   """
   
   def e1 = {
@@ -222,6 +224,26 @@ class StandardCustomEnumSpec extends Specification {
     val List(adt) = gen.fileToStrings(infile)
     val expectedADT = util.Util.readFile("avrohugger-core/src/test/expected/standard/example/idl/scala3enum/EnumWithRecordProtocol.scala")
     adt === expectedADT
+  }
+
+  def e10 = {
+    val infile = new java.io.File("avrohugger-core/src/test/avro/enum_with_doc.avdl")
+    val gen = Generator(
+      Standard,
+      Some(Standard.defaultTypes.copy(`enum` = Scala3Enum, protocol = ScalaADT)))
+    val List(adt) = gen.fileToStrings(infile)
+    val expectedADT = util.Util.readFile("avrohugger-core/src/test/expected/standard/example/idl/scala3enum/EnumWithDocProtocol.scala")
+    adt === expectedADT
+  }
+
+  def e11 = {
+    val infile = new java.io.File("avrohugger-core/src/test/avro/enum_with_doc.avsc")
+    val gen = Generator(
+      Standard,
+      Some(Standard.defaultTypes.copy(`enum` = Scala3Enum)))
+    val List(source) = gen.fileToStrings(infile)
+    val expected = util.Util.readFile("avrohugger-core/src/test/expected/standard/example/scala3enum/Direction.scala")
+    source === expected
   }
 
 }

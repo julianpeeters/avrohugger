@@ -1,0 +1,12 @@
+@namespace("example.idl")
+protocol EnumWithDocProtocol {
+
+  /** The colors a Paint can have.
+      Second line of doc. */
+  enum Color { RED, GREEN }
+
+  record Paint {
+    Color color;
+  }
+
+}

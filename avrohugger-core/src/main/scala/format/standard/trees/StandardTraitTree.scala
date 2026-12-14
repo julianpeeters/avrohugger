@@ -18,7 +18,15 @@ object StandardTraitTree {
   def toScala3EnumDef(schema: Schema): List[Tree] = {
     val enumName = schema.getName
     val enumCases = schema.getEnumSymbols.asScala.map(_.toString).mkString(", ")
-    val enumSource = s"enum $enumName { case $enumCases }\n"
+    // treehugger can't print Scala 3 enums, so the ScalaDoc is rendered by hand,
+    // in the same layout treehugger uses for the other enum styles
+    val scalaDoc = Option(schema.getDoc).filterNot(_.trim.isEmpty) match {
+      case Some(doc) =>
+        val docLines = doc.replace("*/", "*&#47;").split("\\r?\\n").map(line => s" * $line".replaceAll("\\s+$", ""))
+        docLines.mkString("/**\n", "\n", "\n */\n")
+      case None => ""
+    }
+    val enumSource = s"${scalaDoc}enum $enumName { case $enumCases }\n"
     List(Scala3EnumSourceCode(enumSource))
   }
 

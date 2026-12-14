@@ -2,7 +2,7 @@ lazy val avroVersion = "1.12.2"
 
 lazy val commonSettings = Seq(
   organization := "com.julianpeeters",
-  version := "2.18.1",
+  version := "2.18.2",
   ThisBuild / versionScheme := Some("semver-spec"),
   scalacOptions ++= Seq(
     "-unchecked", 
@@ -29,7 +29,7 @@ lazy val commonSettings = Seq(
           "org.specs2"             %% "specs2-core"             % "5.9.1"  % "test")
     }
   },
-  
+
   publishMavenStyle := true,
   publishTo := localStaging.value,
   pomIncludeRepository := { _ => false },
