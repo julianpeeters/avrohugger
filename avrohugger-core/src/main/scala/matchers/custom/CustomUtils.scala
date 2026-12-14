@@ -15,13 +15,13 @@ object CustomUtils {
     TYPE_REF(REF("@@") APPLYTYPE(TYPE_REF("scala.math.BigDecimal"), precisionScaleType(precision, scale)))
 
 
-  private[this] def numberToNat(int: Int): Type =
+  private def numberToNat(int: Int): Type =
     int.toString.map(n => TYPE_REF("shapeless.Nat._" + n)).toList match {
       case head :: Nil => head
       case list        => TYPE_TUPLE(list)
     }
 
-  private[this] def precisionScaleType(precision: Int, scale: Int): Type =
+  private def precisionScaleType(precision: Int, scale: Int): Type =
     TYPE_TUPLE(numberToNat(precision), numberToNat(scale))
 
 }

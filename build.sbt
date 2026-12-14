@@ -2,7 +2,7 @@ lazy val avroVersion = "1.12.2"
 
 lazy val commonSettings = Seq(
   organization := "com.julianpeeters",
-  version := "2.18.2",
+  version := "2.19.0",
   ThisBuild / versionScheme := Some("semver-spec"),
   scalacOptions ++= Seq(
     "-unchecked", 
@@ -10,7 +10,7 @@ lazy val commonSettings = Seq(
     "-feature",
   ),
   resolvers += "Apache Snapshots" at "https://repository.apache.org/content/groups/snapshots",
-  scalaVersion := "3.3.9",
+  scalaVersion := "3.9.0",
   crossScalaVersions := Seq("2.12.21", "2.13.18", scalaVersion.value),
   libraryDependencies += "org.apache.avro" % "avro" % avroVersion,
   libraryDependencies += "org.apache.avro" % "avro-compiler" % avroVersion,
@@ -26,7 +26,7 @@ lazy val commonSettings = Seq(
           "org.specs2"             %% "specs2-core"             % "4.23.0" % "test")
       case _ =>
         libraryDependencies.value ++ Seq(
-          "org.specs2"             %% "specs2-core"             % "5.9.1"  % "test")
+          "org.specs2"             %% "specs2-core"             % "5.11.0"  % "test")
     }
   },
 

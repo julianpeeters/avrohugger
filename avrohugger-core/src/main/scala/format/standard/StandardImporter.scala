@@ -20,7 +20,7 @@ object StandardImporter extends Importer {
     * Otherwise the default values require no special imports
     * since they are codegen in terms of [[Option]] and [[Either]]
     */
-  private[this] def getShapelessImports(
+  private def getShapelessImports(
     topLevelRecordSchemas: List[Schema],
     typeMatcher: TypeMatcher,
     unionType: ShapelessUnionType): List[Import] = {

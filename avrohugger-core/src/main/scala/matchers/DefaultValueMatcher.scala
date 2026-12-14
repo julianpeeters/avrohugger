@@ -158,7 +158,7 @@ object DefaultValueMatcher {
     * (Note that when a default value is specified for a record field whose type is a union,
     * the type of the default value must match the first element of the union)
     */
-  private[this] def unionDefaultArgsImpl(node: JsonNode,
+  private def unionDefaultArgsImpl(node: JsonNode,
     unionSchemas: List[Schema],
     treeMatcher: (JsonNode, Schema) => Tree,
     typeMatcher: TypeMatcher,

@@ -121,7 +121,7 @@ class TypeMatcher(
     * value must match the first element of the union. Thus, for unions containing "null", the "null" is usually listed
     * first, since the default value of such unions is typically null.)
     */
-  private[this] def unionTypeImpl(unionSchemas: List[Schema], typeMatcher: (Schema) => Type): Type = {
+  private def unionTypeImpl(unionSchemas: List[Schema], typeMatcher: (Schema) => Type): Type = {
 
     def shapelessCoproductType(tp: Type*): forest.Type = {
       val copTypes = tp.toList :+ typeRef(RootClass.newClass(newTypeName("CNil")))

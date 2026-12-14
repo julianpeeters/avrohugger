@@ -36,9 +36,9 @@ object AvdlFileSorter {
   }
 
   // TODO This should be replaced by letting AVRO compile the IDL files directly, but I'm not sure how to do that now.
-  private[this] val importPattern = """\s*import\s+idl\s+"([^"]+)"\s*;\s*""".r
+  private val importPattern = """\s*import\s+idl\s+"([^"]+)"\s*;\s*""".r
 
-  private[this] def getImports(file: File): Vector[File] = {
+  private def getImports(file: File): Vector[File] = {
     val source = Source.fromFile(file)
     try {
       source.getLines().collect{
