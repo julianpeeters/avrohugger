@@ -29,7 +29,7 @@ lazy val commonSettings = Seq(
           "org.specs2"             %% "specs2-core"             % "5.9.1"  % "test")
     }
   },
-  
+
   publishMavenStyle := true,
   publishTo := localStaging.value,
   pomIncludeRepository := { _ => false },
